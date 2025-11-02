@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Purvika Sahithi</title>
+  <link rel="icon" type="image/png" href="images/bitmoji-icon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* General Styles */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #000;
+  color: #fff;
+}
+
+/* Navbar styles (same as home) */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 25px;
+  background: #000;
+  position: sticky;
+  top: 0;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: #999;
+}
+
+.menu-icon {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background: #111;
+    flex-direction: column;
+    width: 180px;
+    text-align: right;
+    padding: 15px;
+    display: none;
+  }
+
+  .nav-links li {
+    margin: 12px 0;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+
+  #menu-toggle:checked + .menu-icon + .nav-links {
+    display: flex;
+  }
+}
+
+#menu-toggle {
+  display: none;
+}
+
+/* Projects Section */
+.projects {
+  padding: 100px 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-title {
+  font-size: 38px;
+  font-weight: 700;
+  margin-bottom: 50px;
+  text-align: center;
+  color: #fff;
+}
+
+/* Project Cards */
+.project-card {
+  display: flex;
+  align-items: center;
+  background-color: #111;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 50px;
+  width: 90%; /* makes cards wider */
+  max-width: 1000px; /* keeps it neat on big screens */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
+}
+
+.project-card img {
+  width: 250px; /* bigger image for wider look */
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px 0 0 12px;
+  margin-right: 30px;
+}
+
+.project-content {
+  flex: 1;
+  padding: 20px 30px;
+}
+
+.project-content h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.project-content p {
+  font-size: 15px;
+  color: #ccc;
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+/* Button */
+.view-btn {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 25px;
+  border: 2px solid #fff;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.view-btn:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .project-card {
+    flex-direction: column;
+    text-align: center;
+    width: 100%;
+  }
+
+  .project-card img {
+    width: 100%;
+    height: 220px;
+    border-radius: 12px 12px 0 0;
+    margin-right: 0;
+  }
+
+  .project-content {
+    padding: 20px;
+  }
+
+  .project-content h2 {
+    font-size: 20px;
+  }
+}
+/* Footer */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #000;
+  color: #fff;
+  padding: 30px 10%;
+  border-top: 1px solid #fff;
+}
+
+.footer-left a {
+  color: #fff;
+  font-size: 20px;
+  margin-right: 25px;
+  transition: 0.3s;
+}
+
+.footer-left a:hover {
+  color: #d4af37;
+}
+
+.footer-right a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-right a:hover {
+  color: #d4af37;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .collab {
+    padding: 80px 8%;
+  }
+
+  .collab-content h1 {
+    font-size: 26px;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">Hello!</div>
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon"><i class="fas fa-bars"></i></label>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="resume.html">Resume</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="designs.html">Designs</a></li>
+    </ul>
+  </nav>
+
+  <!-- Projects Section -->
+  <section class="projects">
+    <h1 class="section-title">Projects</h1>
+
+    <div class="project-card">
+      <img src="images/biov.png" alt="BioVault Project">
+      <div class="project-content">
+        <h2>BioVault - Your Bio Data, Safely Vaulted</h2>
+        <p>An AI-based health vault for prescription scanning, medication tracking, and wearable integration. Top 20 project at HackHers Ideathon 2025.</p>
+        <a href="https://www.figma.com/" target="_blank" class="view-btn" style="pointer-events: none; cursor: default;">View</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="images/MediCheck.png" alt="MediCheck Project">
+      <div class="project-content">
+        <h2>MediCheck - Check. Remind. Care.</h2>
+        <p>A medicine reminder web app that scans prescriptions, sends intake alerts, and tracks medication schedules.</p>
+        <a href="https://purvikachinta.github.io/MediCheck/" target="_blank" class="view-btn">View</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="hungerconnect.jpg" alt="HungerConnect Project">
+      <div class="project-content">
+        <h2>Hunger Connect - Bridge the Hunger Gap</h2>
+        <p>A GPS-based food donation platform connecting donors, volunteers, and the hungry. Rewards food delivery with help points.</p>
+        <a href="#" target="_blank" class="view-btn" style="pointer-events: none; cursor: default;">View</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="skillconnect.jpg" alt="SkillConnect Project">
+      <div class="project-content">
+        <h2>Skill Connect - Test. Learn. Get Hired.</h2>
+        <p>A community service project that connects job seekers and employers through skill-based matching and tests.</p>
+        <a href="#" target="_blank" class="view-btn">View</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="chatbot.jpg" alt="Chatbot using GenAI">
+      <div class="project-content">
+        <h2>Chatbot using Generative AI</h2>
+        <p>Developed an interactive chatbot using TensorFlow and NLP for human-like responses. Built during GUVI SAWIT.AI Learnathon.</p>
+        <a href="#" target="_blank" class="view-btn">View</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="flappybird.jpg" alt="Flappy Bird Game">
+      <div class="project-content">
+        <h2>Flappy Bird Game</h2>
+        <p>A fun mini project recreating the Flappy Bird game with smooth animations and custom UI using HTML, CSS, and JavaScript.</p>
+        <a href="#" target="_blank" class="view-btn">View</a>
+      </div>
+    </div>
+
+  </section>
+   <!-- Footer -->
+<footer class="footer">
+  <div class="footer-left">
+    <a href="https://www.linkedin.com/in/purvika-c-b39613247/" target="_blank">
+      <i class="fab fa-linkedin-in"></i>
+    </a>
+    <a href="http://github.com/Purvikachinta" target="_blank">
+      <i class="fab fa-github"></i>
+    </a>
+  </div>
+  <div class="footer-right">
+    <a href="mailto:purvikachinta@gmail.com">
+      <i class="fas fa-envelope"></i> purvikachinta@gmail.com
+    </a>
+  </div>
+</footer>
+
+
+</body>
+</html>

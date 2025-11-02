@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume | Purvika</title>
+  <link rel="icon" type="image/png" href="images/bitmoji-icon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* General Styles */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #000;
+      color: #fff;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 25px;
+      background: #000;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 15px;
+      transition: color 0.3s;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      color: #999;
+    }
+
+    .menu-icon {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: absolute;
+        top: 55px;
+        right: 0;
+        background: #111;
+        flex-direction: column;
+        width: 180px;
+        text-align: right;
+        padding: 15px;
+        display: none;
+      }
+
+      .nav-links li {
+        margin: 12px 0;
+      }
+
+      .menu-icon {
+        display: block;
+      }
+
+      #menu-toggle:checked + .menu-icon + .nav-links {
+        display: flex;
+      }
+    }
+
+    #menu-toggle { display: none; }
+
+    /* Resume Section */
+   .resume {
+  padding: 40px 10% 100px;
+}
+
+    .section-title {
+      font-size: 38px;
+      font-weight: 700;
+      margin-bottom: 60px;
+      text-align: left;
+    }
+
+    .resume-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 60px;
+    }
+
+    .resume-section h2 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 25px;
+      color: #fff;
+    }
+
+    .item {
+      margin-bottom: 30px;
+    }
+
+    .item h3 {
+      font-size: 18px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .item h4 {
+      font-size: 15px;
+      font-weight: 500;
+      color: #ccc;
+      margin-bottom: 5px;
+    }
+
+    .item p {
+      font-size: 14px;
+      color: #aaa;
+      margin: 0;
+    }
+
+    /* Skills + Courses Grid */
+    .skills-grid {
+      margin-top: 80px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 80px;
+    }
+
+    .skills-columns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+    }
+
+    .skills-columns h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .skills-columns p, 
+    .item h4 {
+      font-size: 15px;
+      color: #ccc;
+      margin: 5px 0;
+    }
+
+    /* View Resume Button */
+    .resume-button {
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      padding: 10px 25px;
+      border-radius: 30px;
+      border: 2px solid #fff;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .contact-btn:hover {
+      background-color: #fff;
+      color: #000;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #000;
+      color: #fff;
+      padding: 30px 10%;
+      border-top: 1px solid #fff;
+    }
+
+    .footer-left a {
+      color: #fff;
+      font-size: 20px;
+      margin-right: 25px;
+      transition: 0.3s;
+    }
+
+    .footer-left a:hover {
+      color: #d4af37;
+    }
+
+    .footer-right a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-right a:hover {
+      color: #d4af37;
+    }
+
+    @media (max-width: 768px) {
+      .resume {
+        padding: 80px 8%;
+      }
+
+      .resume-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">Hello!</div>
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon"><i class="fas fa-bars"></i></label>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="resume.html" class="active">Resume</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="designs.html">Designs</a></li>
+    </ul>
+  </nav>
+
+  <!-- Resume -->
+  <section class="resume">
+    <h1 class="section-title">Resume</h1>
+
+    <div class="resume-grid">
+      <!-- Education -->
+      <div class="resume-section">
+        <h2>Education</h2>
+        <div class="item">
+          <h3>Vignan’s Institute of Engineering for Women (VIEW)</h3>
+          <h4>B.Tech in Computer Science and Engineering</h4>
+          <p>2023 – 2027 | CGPA: 8.33</p>
+        </div>
+        <div class="item">
+          <h3>Sri Chaitanya Junior College</h3>
+          <h4>Intermediate (MPC)</h4>
+          <p>2021 – 2023 | Percentage: 85%</p>
+        </div>
+      </div>
+
+      <!-- Languages -->
+      <div class="resume-section">
+        <h2>Languages</h2>
+        <p>English — Fluent</p>
+        <p>Hindi — Fluent</p>
+        <p>Telugu — Fluent</p>
+        <p>Tamil — Advanced</p>
+      </div>
+    </div>
+
+    <!-- Skills & Courses -->
+    <div class="skills-grid">
+
+      <!-- Skills -->
+<div class="resume-section">
+  <h2>Skills</h2>
+  <div class="skills-columns">
+    <div class="skills-group">
+      <h3>Programming Languages</h3> <br>
+      <p><strong>C</strong></p>
+      <p><strong>Java</strong></p>
+      <p><strong>Python</strong></p>
+      <p><strong>SQL</strong></p>
+    </div>
+
+    <div class="skills-group">
+      <h3>Web Technologies</h3> <br>
+      <p><strong>HTML</strong></p>
+      <p><strong>CSS</strong></p>
+      <p><strong>JavaScript</strong></p>
+    </div>
+
+    <div class="skills-group">
+      <h3>Tools</h3> <br>
+      <p><strong>VS Code</strong></p>
+      <p><strong>Git / GitHub</strong></p>
+      <p><strong>Figma</strong></p>
+      <p><strong>Canva</strong></p>
+      <p><strong>Adobe Photoshop</strong></p>
+      <p><strong>Power BI</strong></p>
+    </div>
+  </div>
+</div>
+
+      <!-- Online Courses -->
+      <div class="resume-section">
+        <h2>Online Courses</h2>
+
+        <div class="item">
+          <h3>NPTEL</h3>
+          <h4>Programming in Java – 64%</h4>
+        </div>
+
+        <div class="item">
+          <h3>HackerRank</h3>
+          <h4>Certified in Java (Basic)</h4>
+          <h4>Certified in SQL (Basic)</h4>
+          <h4>Certified in CSS (Basic)</h4>
+        </div>
+
+        <div class="item">
+          <h3>GUVI</h3>
+          <h4>Generative AI Course</h4>
+        </div>
+
+        <div class="item">
+          <h3>Infosys Springboard</h3>
+          <h4>Basics of Python</h4>
+          <h4>Learning Full Stack Development</h4>
+        </div>
+
+        <div class="item">
+          <h3>Microsoft Certified</h3>
+          <h4>Azure AI Fundamentals</h4>
+        </div>
+
+        <div class="item">
+          <h3>CodeChef</h3>
+          <h4>Learn C</h4>
+          <h4>Python Test – 86%</h4>
+        </div>
+
+        <div class="item">
+          <h3>Coursera</h3>
+          <h4>Create Your First Python Program (UST)</h4>
+        </div>
+      </div>
+    </div>
+
+    <!-- Community Experience -->
+    <div class="resume-section" style="margin-top:60px;">
+      <h2>Community Experience</h2>
+
+      <div class="item">
+        <h3>Microsoft Learn Student Community (MLSC)</h3>
+        <h4>Graphic Designer Lead — VIEW</h4>
+      </div>
+
+      <div class="item">
+        <h3>Street Cause (NGO)</h3>
+        <h4>Coordinator — VIEW</h4>
+      </div>
+
+      <div class="item">
+        <h3>YES!+ Club (The Art of Living)</h3>
+        <h4>Core Team Member — VIEW</h4>
+      </div>
+    </div>
+
+    <!-- Button -->
+    <div class="resume-button">
+      <a href="purvika_resume.pdf" target="_blank" class="contact-btn">
+        <i class="fas fa-file-pdf"></i> View as PDF
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-left">
+      <a href="https://www.linkedin.com/in/purvika-c-b39613247/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      <a href="http://github.com/Purvikachinta" target="_blank"><i class="fab fa-github"></i></a>
+    </div>
+    <div class="footer-right">
+      <a href="mailto:purvikachinta@gmail.com"><i class="fas fa-envelope"></i> purvikachinta@gmail.com</a>
+    </div>
+  </footer>
+
+</body>
+</html>
